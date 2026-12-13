@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>جاوید کنسٹرکشن کمپنی اینڈ تارکول ڈیلر</title>
+
+  <!-- Google Fonts: Noto Nastaliq Urdu & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --font-ur: 'Noto Nastaliq Urdu', serif;
+      --font-en: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-ur);
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    body.lang-en {
+      font-family: var(--font-en);
+    }
+
+    .font-num {
+      font-family: var(--font-en);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Urdu Nastaliq line-height adjustments */
+    html[lang="ur"] p,
+    html[lang="ur"] span,
+    html[lang="ur"] button,
+    html[lang="ur"] label,
+    html[lang="ur"] h1,
+    html[lang="ur"] h2,
+    html[lang="ur"] h3 {
+      line-height: 1.9;
+    }
+
+    html[lang="en"] p,
+    html[lang="en"] span,
+    html[lang="en"] button,
+    html[lang="en"] label,
+    html[lang="en"] h1,
+    html[lang="en"] h2,
+    html[lang="en"] h3 {
+      line-height: 1.35;
+    }
+
+    .asphalt-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #090d16 100%);
+    }
+
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+
+    .card-shadow {
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- Top Header -->
+  <header class="asphalt-bg text-white sticky top-0 z-30 shadow-lg border-b border-amber-500/30">
+    <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Brand Title -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-md shrink-0 font-num">
+          JC
+        </div>
+        <div>
+          <h1 id="companyTitle" class="text-sm sm:text-base font-bold text-amber-400 tracking-tight">
+            جاوید کنسٹرکشن کمپنی
+          </h1>
+          <p id="companySubtitle" class="text-xs text-slate-300">
+            اینڈ تارکول ڈیلر • کھڈیاں خاص، قصور
+          </p>
+        </div>
+      </div>
+
+      <!-- Actions: Language Toggle & Owner Lock -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="toggleLanguage()" id="langBtn"
+          class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-amber-300 transition active:scale-95 font-num">
+          English
+        </button>
+        <button onclick="openOwnerModal()" title="Owner Rate Update"
+          class="w-9 h-9 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 flex items-center justify-center text-amber-400 transition active:scale-95">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Status / Live Sync Strip -->
+    <div class="bg-slate-950/70 border-t border-slate-800 px-4 py-1.5">
+      <div class="max-w-md mx-auto flex items-center justify-between text-[11px] text-slate-300">
+        <div class="flex items-center gap-1.5">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+          <span id="syncStatusText">آج کے تازہ KNRL ریٹس</span>
+        </div>
+        <span id="lastUpdatedDisplay" class="text-amber-300/90 font-num text-[11px]"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-md mx-auto px-4 pt-4 space-y-5">
+
+    <!-- Quick Direct Contact Banner -->
+    <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-200 flex items-center justify-between gap-2">
+      <div>
+        <span id="helplineLabel" class="text-xs text-slate-500 block">براہِ راست رابطہ اور آرڈر بکنگ</span>
+        <span class="font-num font-extrabold text-base text-slate-900">0323-5589426</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="tel:+923235589426"
+          class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span id="callBtnText">کال کریں</span>
+        </a>
+        <button onclick="openQuickWhatsApp('general')"
+          class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span id="waTopBtnText">واٹس ایپ</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Section 1: KNRL Live Rates -->
+    <section id="ratesSection" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 id="ratesHeading" class="text-base font-bold text-slate-800 flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full bg-amber-500 inline-block"></span>
+          <span>KNRL تارکول کے آج کے ریٹس</span>
+        </h2>
+        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-num">
+          KNRL Official
+        </span>
+      </div>
+
+      <!-- Rate Card 1: Grade 60/70 -->
+      <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-200/80 relative overflow-hidden">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-400 text-xs font-bold font-num mb-1">
+              KNRL • Grade 60/70
+            </span>
+            <h3 id="title6070" class="text-base font-bold text-slate-900">
+              تارکول گریڈ 60/70 (ڈرم پیکنگ)
+            </h3>
+            <p id="desc6070" class="text-xs text-slate-500 mt-0.5">
+              سڑکوں کی تعمیر اور کارپٹنگ کے لیے معیاری گریڈ
+            </p>
+          </div>
+          <div class="text-left shrink-0 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl">
+            <span class="text-[10px] text-amber-800 block font-num">PKR / Rate</span>
+            <span id="displayRate6070" class="text-xl font-extrabold text-slate-900 font-num">44,600</span>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <button onclick="selectGradeForCalc('60/70')" id="calcSelect6070"
+            class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg bg-slate-100 transition">
+            حساب لگائیں
+          </button>
+          <button onclick="orderSingleGrade('KNRL Grade 60/70', rates.g6070)"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+            <span class="orderNowLabel">واٹس ایپ پر آرڈر کریں</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rate Card 2: Grade 80/100 -->
+      <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-200/80 relative overflow-hidden">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-400 text-xs font-bold font-num mb-1">
+              KNRL • Grade 80/100
+            </span>
+            <h3 id="title80100" class="text-base font-bold text-slate-900">
+              تارکول گریڈ 80/100 (ڈرم پیکنگ)
+            </h3>
+            <p id="desc80100" class="text-xs text-slate-500 mt-0.5">
+              پائیدار روڈ سرفیسنگ اور ہیوی ٹریفک پروجیکٹس کے لیے
+            </p>
+          </div>
+          <div class="text-left shrink-0 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl">
+            <span class="text-[10px] text-amber-800 block font-num">PKR / Rate</span>
+            <span id="displayRate80100" class="text-xl font-extrabold text-slate-900 font-num">48,500</span>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <button onclick="selectGradeForCalc('80/100')" id="calcSelect80100"
+            class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg bg-slate-100 transition">
+            حساب لگائیں
+          </button>
+          <button onclick="orderSingleGrade('KNRL Grade 80/100', rates.g80100)"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+            <span class="orderNowLabel">واٹس ایپ پر آرڈر کریں</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rate Card 3: Bulk Rate -->
+      <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-4 card-shadow border border-amber-500/40 relative overflow-hidden">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-500 text-slate-950 text-xs font-extrabold font-num mb-1">
+              KNRL • BULK SUPPLY
+            </span>
+            <h3 id="titleBulk" class="text-base font-bold text-white">
+              بلک سپلائی ریٹ (Bulk Rate)
+            </h3>
+            <p id="descBulk" class="text-xs text-slate-300 mt-0.5">
+              بڑے ٹھیکیداروں اور باؤزر سپلائی کے لیے خصوصی ریٹ
+            </p>
+          </div>
+          <div class="text-left shrink-0 bg-amber-500/15 border border-amber-400/50 px-3 py-2 rounded-xl">
+            <span class="text-[10px] text-amber-300 block font-num">PKR / Bulk</span>
+            <span id="displayRateBulk" class="text-xl font-extrabold text-amber-400 font-num">199,500</span>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-700/80 flex items-center justify-between gap-2">
+          <button onclick="selectGradeForCalc('bulk')" id="calcSelectBulk"
+            class="text-xs font-semibold text-amber-300 hover:text-amber-200 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 transition">
+            حساب لگائیں
+          </button>
+          <button onclick="orderSingleGrade('KNRL Bulk Supply', rates.bulk)"
+            class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+            <span class="orderNowLabel">واٹس ایپ پر آرڈر کریں</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Order Calculator -->
+    <section id="calculatorSection" class="bg-white rounded-2xl p-4 card-shadow border border-slate-200 space-y-3.5">
+      <h2 id="calcHeading" class="text-base font-bold text-slate-800 flex items-center gap-2">
+        <span class="w-1.5 h-5 rounded-full bg-emerald-600 inline-block"></span>
+        <span>آرڈر کیلکولیٹر اور بل ایسٹیمیٹ</span>
+      </h2>
+
+      <div class="space-y-3">
+        <div>
+          <label id="selectProductLabel" class="block text-xs font-semibold text-slate-600 mb-1">
+            تارکول کی قسم منتخب کریں:
+          </label>
+          <select id="calcGrade" onchange="calculateTotal()"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500">
+            <option value="60/70">KNRL Grade 60/70</option>
+            <option value="80/100">KNRL Grade 80/100</option>
+            <option value="bulk">KNRL Bulk Rate</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label id="qtyLabel" class="block text-xs font-semibold text-slate-600 mb-1">
+              مقدار (تعداد):
+            </label>
+            <input type="number" id="calcQty" value="1" min="1" oninput="calculateTotal()"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base font-bold text-slate-900 font-num focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label id="cityLabel" class="block text-xs font-semibold text-slate-600 mb-1">
+              شہر / سائٹ لوکیشن:
+            </label>
+            <input type="text" id="calcLocation" placeholder="مثلاً: قصور / لاہور"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
+
+        <!-- Total Box -->
+        <div class="bg-slate-900 text-white rounded-xl p-3.5 flex items-center justify-between">
+          <div>
+            <span id="totalEstLabel" class="text-xs text-slate-400 block">کل اندازاً رقم (PKR)</span>
+            <span id="calcFormulaNote" class="text-[11px] text-amber-400 font-num">1 × 44,600</span>
+          </div>
+          <div class="text-left">
+            <span class="text-xs text-slate-400 font-num">Rs. </span>
+            <span id="calcTotalAmount" class="text-2xl font-extrabold text-amber-400 font-num">44,600</span>
+          </div>
+        </div>
+
+        <button onclick="sendCalculatedOrder()"
+          class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md active:scale-98 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span id="sendCalcBtnText">واٹس ایپ پر مکمل آرڈر بھیجیں</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 3: Company Services & Address -->
+    <section class="bg-white rounded-2xl p-4 card-shadow border border-slate-200 space-y-2.5">
+      <h2 id="aboutHeading" class="text-base font-bold text-slate-800 flex items-center gap-2">
+        <span class="w-1.5 h-5 rounded-full bg-slate-900 inline-block"></span>
+        <span>ہماری خدمات اور پتہ</span>
+      </h2>
+      <ul id="servicesList" class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+        <li>خالص KNRL گریڈ 60/70 اور 80/100 تارکول کی فوری فراہمی</li>
+        <li>روڈ کنسٹرکشن، سول ورکس اور سرکاری و نجی ٹھیکوں کی سہولت</li>
+        <li>پنجاب بھر میں بروقت ڈرم اور بلک باؤزر ڈلیوری</li>
+      </ul>
+      <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+        <span id="addressText" class="text-slate-700 font-semibold">
+          📍 مکہ ٹاؤن، کھڈیاں خاص، ضلع قصور
+        </span>
+        <button onclick="shareRateListWhatsApp()"
+          class="text-emerald-700 font-bold hover:underline flex items-center gap-1">
+          <span id="shareRatesBtn">ریٹ لسٹ شیئر کریں ↗</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Mobile Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-30">
+    <div class="max-w-md mx-auto grid grid-cols-4 py-1.5 text-center">
+      <button onclick="scrollToSection('ratesSection')" class="flex flex-col items-center justify-center py-1 text-amber-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="1" x2="12" y2="23"></line>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+        </svg>
+        <span id="navRates" class="text-[11px] font-bold mt-0.5">ریٹس</span>
+      </button>
+
+      <button onclick="scrollToSection('calculatorSection')" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-slate-900">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+          <line x1="8" y1="6" x2="16" y2="6"></line>
+          <line x1="8" y1="10" x2="8" y2="10.01"></line>
+          <line x1="12" y1="10" x2="12" y2="10.01"></line>
+          <line x1="16" y1="10" x2="16" y2="10.01"></line>
+          <line x1="8" y1="14" x2="8" y2="14.01"></line>
+          <line x1="12" y1="14" x2="12" y2="14.01"></line>
+          <line x1="16" y1="14" x2="16" y2="14.01"></line>
+        </svg>
+        <span id="navCalc" class="text-[11px] font-bold mt-0.5">کیلکولیٹر</span>
+      </button>
+
+      <button onclick="openQuickWhatsApp('general')" class="flex flex-col items-center justify-center py-1 text-emerald-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span id="navWa" class="text-[11px] font-bold mt-0.5">واٹس ایپ</span>
+      </button>
+
+      <button onclick="openOwnerModal()" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-amber-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span id="navOwner" class="text-[11px] font-bold mt-0.5">مالک</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Owner PIN & Rate Update Modal -->
+  <div id="ownerModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-slate-200 max-h-[92vh] overflow-y-auto">
+      <!-- Modal Header -->
+      <div class="asphalt-bg text-white px-4 py-3.5 flex items-center justify-between">
+        <div>
+          <h3 id="ownerModalTitle" class="text-base font-bold text-amber-400">
+            مالک کا کنٹرول پینل (ریٹ اپڈیٹ)
+          </h3>
+          <p id="ownerModalSub" class="text-[11px] text-slate-300">
+            صرف جاوید اقبال رانا کے لیے محفوظ
+          </p>
+        </div>
+        <button onclick="closeOwnerModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-num">
+          ✕
+        </button>
+      </div>
+
+      <!-- Step 1: PIN Verification -->
+      <div id="pinStep" class="p-5 space-y-4">
+        <p id="pinPromptText" class="text-sm text-slate-700 text-center">
+          ریٹ تبدیل کرنے کے لیے اپنا خفیہ پن کوڈ (PIN) درج کریں:
+        </p>
+        <input type="password" id="pinInput" inputmode="numeric" maxlength="8" placeholder="••••"
+          class="w-full text-center text-2xl tracking-[0.5em] font-bold py-3 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none font-num" />
+        <p id="pinError" class="text-xs text-red-600 text-center hidden font-semibold">
+          غلط پن کوڈ! دوبارہ کوشش کریں۔
+        </p>
+        <button onclick="verifyPin()" id="unlockBtn"
+          class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-sm transition">
+          پینل کھولیں
+        </button>
+        <p id="defaultPinHint" class="text-[11px] text-slate-400 text-center">
+          پہلی بار استعمال کے لیے ڈیفالٹ پن: <span class="font-num font-bold text-slate-600">1234</span>
+        </p>
+      </div>
+
+      <!-- Step 2: Rate Update Form (Hidden until unlocked) -->
+      <div id="adminStep" class="p-4 space-y-4 hidden">
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">
+              KNRL Grade 60/70 Rate (PKR):
+            </label>
+            <input type="number" id="edit6070"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-base font-extrabold text-slate-900 font-num focus:border-amber-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">
+              KNRL Grade 80/100 Rate (PKR):
+            </label>
+            <input type="number" id="edit80100"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-base font-extrabold text-slate-900 font-num focus:border-amber-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">
+              KNRL Bulk Rate (PKR):
+            </label>
+            <input type="number" id="editBulk"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-base font-extrabold text-slate-900 font-num focus:border-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Save & Broadcast Buttons -->
+        <div class="space-y-2 pt-1">
+          <button onclick="saveUpdatedRates()" id="saveRatesBtn"
+            class="w-full py-3 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm shadow-md active:scale-98 transition">
+            نئے ریٹس محفوظ (Update) کریں
+          </button>
+
+          <button onclick="shareRateListWhatsApp()" id="broadcastWaBtn"
+            class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <span>نئی ریٹ لسٹ واٹس ایپ پر کسٹمرز کو بھیجیں</span>
+          </button>
+        </div>
+
+        <!-- Change PIN & Firebase Sync Settings -->
+        <details class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs">
+          <summary class="font-bold text-slate-700 cursor-pointer">
+            سیکیورٹی پن تبدیل کریں / آن لائن سنک (Firebase)
+          </summary>
+          <div class="mt-3 space-y-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">نیا پن کوڈ (New PIN):</label>
+              <div class="flex gap-2">
+                <input type="text" id="newPinInput" inputmode="numeric" maxlength="8" placeholder="مثلاً: 7860"
+                  class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 font-num font-bold" />
+                <button onclick="changeOwnerPin()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white font-semibold">
+                  بدلیں
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">
+                Firebase Realtime Database URL (سب کے موبائل پر خودکار اپڈیٹ کے لیے):
+              </label>
+              <input type="url" id="firebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com"
+                class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 font-num text-[11px]" />
+              <button onclick="saveFirebaseUrl()" class="mt-1.5 w-full py-1.5 rounded-lg bg-amber-500/20 text-amber-900 border border-amber-400 font-bold">
+                Firebase لنک محفوظ کریں
+              </button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-slate-900 text-amber-300 border border-amber-500/40 px-4 py-2.5 rounded-xl text-xs font-bold shadow-xl z-50 hidden">
+  </div>
+
+  <script>
+    // ==========================================
+    // CONFIGURATION & DEFAULT DATA
+    // ==========================================
+    const WHATSAPP_NUMBER = "923235589426"; // 03235589426
+    const STORAGE_KEY_RATES = "jcc_knrl_rates_v1";
+    const STORAGE_KEY_PIN = "jcc_owner_pin_v1";
+    const STORAGE_KEY_FB = "jcc_firebase_url_v1";
+    const STORAGE_KEY_LANG = "jcc_app_lang_v1";
+
+    // Optional: Paste your Firebase Realtime Database URL here (without trailing slash)
+    // Example: "https://javaid-tarcoal-default-rtdb.firebaseio.com"
+    const DEFAULT_FIREBASE_URL = "";
+
+    let currentLang = localStorage.getItem(STORAGE_KEY_LANG) || "ur";
+
+    let rates = {
+      g6070: 44600,
+      g80100: 48500,
+      bulk: 199500,
+      updatedAt: new Date().toLocaleDateString("en-PK", { day: "2-digit", month: "short", year: "numeric" })
+    };
+
+    // Load saved local rates if present
+    const savedRates = localStorage.getItem(STORAGE_KEY_RATES);
+    if (savedRates) {
+      try {
+        rates = { ...rates, ...JSON.parse(savedRates) };
+      } catch (e) {}
+    }
+
+    function getOwnerPin() {
+      return localStorage.getItem(STORAGE_KEY_PIN) || "1234";
+    }
+
+    function getFirebaseUrl() {
+      const url = (localStorage.getItem(STORAGE_KEY_FB) || DEFAULT_FIREBASE_URL || "").trim();
+      return url.replace(/\/+$/, "");
+    }
+
+    // ==========================================
+    // TRANSLATIONS (URDU & ENGLISH)
+    // ==========================================
+    const i18n = {
+      ur: {
+        langBtn: "English",
+        companyTitle: "جاوید کنسٹرکشن کمپنی",
+        companySubtitle: "اینڈ تارکول ڈیلر • کھڈیاں خاص، قصور",
+        syncStatusLive: "لائیو آن لائن ریٹس فعال ہیں",
+        syncStatusLocal: "آج کے تازہ KNRL ریٹس",
+        helplineLabel: "براہِ راست رابطہ اور آرڈر بکنگ",
+        callBtnText: "کال کریں",
+        waTopBtnText: "واٹس ایپ",
+        ratesHeading: "KNRL تارکول کے آج کے ریٹس",
+        title6070: "تارکول گریڈ 60/70 (ڈرم پیکنگ)",
+        desc6070: "سڑکوں کی تعمیر اور کارپٹنگ کے لیے معیاری گریڈ",
+        title80100: "تارکول گریڈ 80/100 (ڈرم پیکنگ)",
+        desc80100: "پائیدار روڈ سرفیسنگ اور ہیوی ٹریفک پروجیکٹس کے لیے",
+        titleBulk: "بلک سپلائی ریٹ (Bulk Rate)",
+        descBulk: "بڑے ٹھیکیداروں اور باؤزر سپلائی کے لیے خصوصی ریٹ",
+        calcSelect: "حساب لگائیں",
+        orderNow: "واٹس ایپ پر آرڈر کریں",
+        calcHeading: "آرڈر کیلکولیٹر اور بل ایسٹیمیٹ",
+        selectProductLabel: "تارکول کی قسم منتخب کریں:",
+        qtyLabel: "مقدار (تعداد):",
+        cityLabel: "شہر / سائٹ لوکیشن:",
+        cityPlaceholder: "مثلاً: قصور / لاہور",
+        totalEstLabel: "کل اندازاً رقم (PKR)",
+        sendCalcBtnText: "واٹس ایپ پر مکمل آرڈر بھیجیں",
+        aboutHeading: "ہماری خدمات اور پتہ",
+        servicesHTML: `
+          <li>خالص KNRL گریڈ 60/70 اور 80/100 تارکول کی فوری فراہمی</li>
+          <li>روڈ کنسٹرکشن، سول ورکس اور سرکاری و نجی ٹھیکوں کی سہولت</li>
+          <li>پنجاب بھر میں بروقت ڈرم اور بلک باؤزر ڈلیوری</li>
+        `,
+        addressText: "📍 مکہ ٹاؤن، کھڈیاں خاص، ضلع قصور",
+        shareRatesBtn: "ریٹ لسٹ شیئر کریں ↗",
+        navRates: "ریٹس",
+        navCalc: "کیلکولیٹر",
+        navWa: "واٹس ایپ",
+        navOwner: "مالک",
+        ownerModalTitle: "مالک کا کنٹرول پینل (ریٹ اپڈیٹ)",
+        ownerModalSub: "صرف جاوید اقبال رانا کے لیے محفوظ",
+        pinPromptText: "ریٹ تبدیل کرنے کے لیے اپنا خفیہ پن کوڈ (PIN) درج کریں:",
+        pinError: "غلط پن کوڈ! دوبارہ کوشش کریں۔",
+        unlockBtn: "پینل کھولیں",
+        saveRatesBtn: "نئے ریٹس محفوظ (Update) کریں",
+        broadcastWaBtn: "نئی ریٹ لسٹ واٹس ایپ پر کسٹمرز کو بھیجیں"
+      },
+      en: {
+        langBtn: "اردو",
+        companyTitle: "Javaid Construction Company",
+        companySubtitle: "& Tarcoal Dealer • Khudian Khas, Kasur",
+        syncStatusLive: "Live Online Rates Synced",
+        syncStatusLocal: "Today's Latest KNRL Rates",
+        helplineLabel: "Direct Contact & Order Booking",
+        callBtnText: "Call Now",
+        waTopBtnText: "WhatsApp",
+        ratesHeading: "Today's KNRL Bitumen / Tarcoal Rates",
+        title6070: "Tarcoal Grade 60/70 (Drum Packing)",
+        desc6070: "Standard grade for road construction & asphalt carpeting",
+        title80100: "Tarcoal Grade 80/100 (Drum Packing)",
+        desc80100: "Durable road surfacing & heavy-duty infrastructure projects",
+        titleBulk: "Bulk Supply Rate (Bowser)",
+        descBulk: "Special wholesale bulk rate for contractors & mega projects",
+        calcSelect: "Calculate",
+        orderNow: "Order on WhatsApp",
+        calcHeading: "Order & Cost Estimator",
+        selectProductLabel: "Select KNRL Grade:",
+        qtyLabel: "Quantity (Drums / Units):",
+        cityLabel: "City / Site Location:",
+        cityPlaceholder: "e.g., Kasur / Lahore",
+        totalEstLabel: "Estimated Total (PKR)",
+        sendCalcBtnText: "Send Complete Order on WhatsApp",
+        aboutHeading: "Our Services & Address",
+        servicesHTML: `
+          <li>Genuine KNRL Grade 60/70 & 80/100 bitumen ready stock</li>
+          <li>Road construction, civil works & government/private tenders</li>
+          <li>Fast drum & bulk bowser delivery across Punjab</li>
+        `,
+        addressText: "📍 Makkah Town, Khudian Khas, District Kasur",
+        shareRatesBtn: "Share Rate List ↗",
+        navRates: "Rates",
+        navCalc: "Calculator",
+        navWa: "WhatsApp",
+        navOwner: "Owner",
+        ownerModalTitle: "Owner Control Panel (Rate Update)",
+        ownerModalSub: "Restricted to Javaid Iqbal Rana",
+        pinPromptText: "Enter your secret PIN code to update rates:",
+        pinError: "Incorrect PIN! Please try again.",
+        unlockBtn: "Unlock Panel",
+        saveRatesBtn: "Save & Update Rates",
+        broadcastWaBtn: "Share Updated Rate List on WhatsApp"
+      }
+    };
+
+    function applyLanguage() {
+      const t = i18n[currentLang];
+      const htmlEl = document.documentElement;
+      htmlEl.lang = currentLang;
+      htmlEl.dir = currentLang === "ur" ? "rtl" : "ltr";
+      document.body.classList.toggle("lang-en", currentLang === "en");
+
+      document.getElementById("langBtn").textContent = t.langBtn;
+      document.getElementById("companyTitle").textContent = t.companyTitle;
+      document.getElementById("companySubtitle").textContent = t.companySubtitle;
+      document.getElementById("syncStatusText").textContent = getFirebaseUrl() ? t.syncStatusLive : t.syncStatusLocal;
+      document.getElementById("helplineLabel").textContent = t.helplineLabel;
+      document.getElementById("callBtnText").textContent = t.callBtnText;
+      document.getElementById("waTopBtnText").textContent = t.waTopBtnText;
+      document.getElementById("ratesHeading").textContent = t.ratesHeading;
+      document.getElementById("title6070").textContent = t.title6070;
+      document.getElementById("desc6070").textContent = t.desc6070;
+      document.getElementById("title80100").textContent = t.title80100;
+      document.getElementById("desc80100").textContent = t.desc80100;
+      document.getElementById("titleBulk").textContent = t.titleBulk;
+      document.getElementById("descBulk").textContent = t.descBulk;
+
+      document.getElementById("calcSelect6070").textContent = t.calcSelect;
+      document.getElementById("calcSelect80100").textContent = t.calcSelect;
+      document.getElementById("calcSelectBulk").textContent = t.calcSelect;
+      document.querySelectorAll(".orderNowLabel").forEach(el => el.textContent = t.orderNow);
+
+      document.getElementById("calcHeading").textContent = t.calcHeading;
+      document.getElementById("selectProductLabel").textContent = t.selectProductLabel;
+      document.getElementById("qtyLabel").textContent = t.qtyLabel;
+      document.getElementById("cityLabel").textContent = t.cityLabel;
+      document.getElementById("calcLocation").placeholder = t.cityPlaceholder;
+      document.getElementById("totalEstLabel").textContent = t.totalEstLabel;
+      document.getElementById("sendCalcBtnText").textContent = t.sendCalcBtnText;
+
+      document.getElementById("aboutHeading").textContent = t.aboutHeading;
+      document.getElementById("servicesList").innerHTML = t.servicesHTML;
+      document.getElementById("addressText").textContent = t.addressText;
+      document.getElementById("shareRatesBtn").textContent = t.shareRatesBtn;
+
+      document.getElementById("navRates").textContent = t.navRates;
+      document.getElementById("navCalc").textContent = t.navCalc;
+      document.getElementById("navWa").textContent = t.navWa;
+      document.getElementById("navOwner").textContent = t.navOwner;
+
+      document.getElementById("ownerModalTitle").textContent = t.ownerModalTitle;
+      document.getElementById("ownerModalSub").textContent = t.ownerModalSub;
+      document.getElementById("pinPromptText").textContent = t.pinPromptText;
+      document.getElementById("pinError").textContent = t.pinError;
+      document.getElementById("unlockBtn").textContent = t.unlockBtn;
+      document.getElementById("saveRatesBtn").textContent = t.saveRatesBtn;
+      document.getElementById("broadcastWaBtn").textContent = t.broadcastWaBtn;
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "ur" ? "en" : "ur";
+      localStorage.setItem(STORAGE_KEY_LANG, currentLang);
+      applyLanguage();
+    }
+
+    // ==========================================
+    // RENDER RATES & CALCULATOR
+    // ==========================================
+    function formatNum(num) {
+      return Number(num || 0).toLocaleString("en-US");
+    }
+
+    function renderRates() {
+      document.getElementById("displayRate6070").textContent = formatNum(rates.g6070);
+      document.getElementById("displayRate80100").textContent = formatNum(rates.g80100);
+      document.getElementById("displayRateBulk").textContent = formatNum(rates.bulk);
+      document.getElementById("lastUpdatedDisplay").textContent = rates.updatedAt ? `Updated: ${rates.updatedAt}` : "";
+      calculateTotal();
+    }
+
+    function selectGradeForCalc(grade) {
+      document.getElementById("calcGrade").value = grade;
+      calculateTotal();
+      scrollToSection("calculatorSection");
+    }
+
+    function calculateTotal() {
+      const grade = document.getElementById("calcGrade").value;
+      const qty = Math.max(1, parseInt(document.getElementById("calcQty").value) || 1);
+      let unitRate = rates.g6070;
+      if (grade === "80/100") unitRate = rates.g80100;
+      if (grade === "bulk") unitRate = rates.bulk;
+
+      const total = qty * unitRate;
+      document.getElementById("calcFormulaNote").textContent = `${qty} × ${formatNum(unitRate)}`;
+      document.getElementById("calcTotalAmount").textContent = formatNum(total);
+    }
+
+    // ==========================================
+    // WHATSAPP ACTIONS
+    // ==========================================
+    function openWhatsAppWithMessage(message) {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    function openQuickWhatsApp() {
+      const msg =
+        "السلام علیکم جاوید کنسٹرکشن کمپنی اینڈ تارکول ڈیلر!\n" +
+        "مجھے KNRL تارکول کے ریٹ اور سپلائی کے بارے میں معلومات درکار ہیں۔";
+      openWhatsAppWithMessage(msg);
+    }
+
+    function orderSingleGrade(gradeName, rate) {
+      const msg =
+        `السلام علیکم *جاوید کنسٹرکشن کمپنی اینڈ تارکول ڈیلر*!\n\n` +
+        `مجھے درج ذیل آرڈر بک کروانا ہے:\n` +
+        `• *آئٹم:* ${gradeName}\n` +
+        `• *ریٹ:* Rs. ${formatNum(rate)}\n` +
+        `• *مقدار:* ___ ڈرم / ٹن\n` +
+        `• *شہر / پتہ:* ___`;
+      openWhatsAppWithMessage(msg);
+    }
+
+    function sendCalculatedOrder() {
+      const grade = document.getElementById("calcGrade").value;
+      const qty = Math.max(1, parseInt(document.getElementById("calcQty").value) || 1);
+      const location = document.getElementById("calcLocation").value.trim() || "مذکور نہیں";
+
+      let gradeLabel = "KNRL Grade 60/70";
+      let unitRate = rates.g6070;
+      if (grade === "80/100") {
+        gradeLabel = "KNRL Grade 80/100";
+        unitRate = rates.g80100;
+      } else if (grade === "bulk") {
+        gradeLabel = "KNRL Bulk Supply";
+        unitRate = rates.bulk;
+      }
+
+      const total = qty * unitRate;
+      const msg =
+        `السلام علیکم *جاوید کنسٹرکشن کمپنی اینڈ تارکول ڈیلر*!\n\n` +
+        `*نیا آرڈر ایسٹیمیٹ:*\n` +
+        `• *گریڈ:* ${gradeLabel}\n` +
+        `• *مقدار:* ${qty}\n` +
+        `• *فی یونٹ ریٹ:* Rs. ${formatNum(unitRate)}\n` +
+        `• *کل رقم:* Rs. ${formatNum(total)}\n` +
+        `• *سائٹ / شہر:* ${location}\n\n` +
+        `براہِ کرم آرڈر کنفرم کر دیں۔`;
+      openWhatsAppWithMessage(msg);
+    }
+
+    function shareRateListWhatsApp() {
+      const msg =
+        `*جاوید کنسٹرکشن کمپنی اینڈ تارکول ڈیلر*\n` +
+        `مکہ ٹاؤن، کھڈیاں خاص، قصور\n` +
+        `رابطہ و واٹس ایپ: 0323-5589426\n\n` +
+        `*آج کے تازہ KNRL تارکول ریٹس (${rates.updatedAt}):*\n` +
+        `▪ *KNRL Grade 60/70:* Rs. ${formatNum(rates.g6070)}\n` +
+        `▪ *KNRL Grade 80/100:* Rs. ${formatNum(rates.g80100)}\n` +
+        `▪ *KNRL Bulk Rate:* Rs. ${formatNum(rates.bulk)}\n\n` +
+        `آرڈر بکنگ کے لیے ابھی واٹس ایپ پر میسج کریں!`;
+      openWhatsAppWithMessage(msg);
+    }
+
+    // ==========================================
+    // OWNER PANEL & FIREBASE SYNC
+    // ==========================================
+    function openOwnerModal() {
+      document.getElementById("ownerModal").classList.remove("hidden");
+      document.getElementById("ownerModal").classList.add("flex");
+      document.getElementById("pinStep").classList.remove("hidden");
+      document.getElementById("adminStep").classList.add("hidden");
+      document.getElementById("pinError").classList.add("hidden");
+      document.getElementById("pinInput").value = "";
+      setTimeout(() => document.getElementById("pinInput").focus(), 100);
+    }
+
+    function closeOwnerModal() {
+      document.getElementById("ownerModal").classList.add("hidden");
+      document.getElementById("ownerModal").classList.remove("flex");
+    }
+
+    function verifyPin() {
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === getOwnerPin()) {
+        document.getElementById("pinStep").classList.add("hidden");
+        document.getElementById("adminStep").classList.remove("hidden");
+        document.getElementById("edit6070").value = rates.g6070;
+        document.getElementById("edit80100").value = rates.g80100;
+        document.getElementById("editBulk").value = rates.bulk;
+        document.getElementById("firebaseUrlInput").value = getFirebaseUrl();
+      } else {
+        document.getElementById("pinError").classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("pinInput").addEventListener("keyup", function (e) {
+      if (e.key === "Enter") verifyPin();
+    });
+
+    async function saveUpdatedRates() {
+      const r60 = parseInt(document.getElementById("edit6070").value);
+      const r80 = parseInt(document.getElementById("edit80100").value);
+      const rBulk = parseInt(document.getElementById("editBulk").value);
+
+      if (!r60 || !r80 || !rBulk || r60 <= 0 || r80 <= 0 || rBulk <= 0) {
+        showToast(currentLang === "ur" ? "براہِ کرم درست ریٹ درج کریں!" : "Please enter valid rates!");
+        return;
+      }
+
+      const nowStr = new Date().toLocaleDateString("en-PK", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+
+      rates = {
+        g6070: r60,
+        g80100: r80,
+        bulk: rBulk,
+        updatedAt: nowStr
+      };
+
+      localStorage.setItem(STORAGE_KEY_RATES, JSON.stringify(rates));
+      renderRates();
+
+      // Push to Firebase if configured
+      const fbUrl = getFirebaseUrl();
+      if (fbUrl) {
+        try {
+          const res = await fetch(`${fbUrl}/knrl_rates.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(rates)
+          });
+          if (res.ok) {
+            showToast(currentLang === "ur" ? "✅ ریٹس آن لائن اور موبائل میں اپڈیٹ ہو گئے!" : "✅ Rates synced online & locally!");
+          } else {
+            showToast(currentLang === "ur" ? "⚠️ موبائل میں محفوظ، مگر آن لائن سنک ناکام رہا" : "⚠️ Saved locally, online sync failed");
+          }
+        } catch (err) {
+          showToast(currentLang === "ur" ? "⚠️ انٹرنیٹ چیک کریں (موبائل میں محفوظ ہو گیا)" : "⚠️ Offline: Saved locally");
+        }
+      } else {
+        showToast(currentLang === "ur" ? "✅ نئے ریٹس کامیابی سے اپڈیٹ ہو گئے!" : "✅ Rates updated successfully!");
+      }
+
+      closeOwnerModal();
+    }
+
+    function changeOwnerPin() {
+      const newPin = document.getElementById("newPinInput").value.trim();
+      if (newPin.length < 4) {
+        showToast(currentLang === "ur" ? "پن کوڈ کم از کم 4 ہندسوں کا رکھیں" : "PIN must be at least 4 digits");
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY_PIN, newPin);
+      document.getElementById("newPinInput").value = "";
+      showToast(currentLang === "ur" ? "🔒 نیا خفیہ پن کوڈ محفوظ ہو گیا!" : "🔒 New secret PIN saved!");
+    }
+
+    function saveFirebaseUrl() {
+      const url = document.getElementById("firebaseUrlInput").value.trim().replace(/\/+$/, "");
+      localStorage.setItem(STORAGE_KEY_FB, url);
+      applyLanguage();
+      fetchOnlineRates();
+      showToast(currentLang === "ur" ? "🌐 Firebase لنک محفوظ ہو گیا!" : "🌐 Firebase URL saved!");
+    }
+
+    async function fetchOnlineRates() {
+      const fbUrl = getFirebaseUrl();
+      if (!fbUrl) return;
+      try {
+        const res = await fetch(`${fbUrl}/knrl_rates.json`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.g6070 && data.g80100 && data.bulk) {
+            rates = data;
+            localStorage.setItem(STORAGE_KEY_RATES, JSON.stringify(rates));
+            renderRates();
+          }
+        }
+      } catch (e) {
+        // Fallback silently to cached rates
+      }
+    }
+
+    // ==========================================
+    // HELPERS
+    // ==========================================
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    // Initialize App
+    applyLanguage();
+    renderRates();
+    fetchOnlineRates();
+  </script>
+</body>
+</html>
